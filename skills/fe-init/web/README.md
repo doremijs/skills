@@ -34,8 +34,10 @@ rm -f eslint.config.js
 
 ```bash
 npm view vite dist-tags
-# 如果 latest < 8.0.0，使用 beta 版本，否则使用 latest 版本。修改 package.json 中vite版本号
+# 如果 latest < 8.0.0，使用 beta 版本，否则使用 latest 版本。
 ```
+
+然后修改 `package.json` 中`vite`版本号。同时添加 `engines.node`: `">=20.19.0"`
 
 ### 4. 安装 fe-conf
 
@@ -53,7 +55,7 @@ ${PKG_MANAGER}x @doremijs/fe-conf -m biome,browserslist,editorconfig,git,igit,o2
 
 ```bash
 ${PKG_MANAGER} add ahooks clsx dayjs react-router react-router-dom zustand
-${PKG_MANAGER} add -D unocss vite-plugin-pages vite-plugin-svgr
+${PKG_MANAGER} add -D unocss @unocss/reset vite-plugin-pages vite-plugin-svgr
 ```
 
 ### 6. 询问可选依赖

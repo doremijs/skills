@@ -10,12 +10,33 @@ import { GlobalHistory } from '@/components/GlobalHistory'
 import { GlobalMessage } from '@/components/GlobalMessage'
 import routes from '~react-pages'
 
+console.info('routes', routes)
+
 const AppRoutes = () => {
   return (
     <Suspense fallback={<Spin size="large" fullscreen />}>
       {useRoutes(routes)}
     </Suspense>
   )
+}
+
+const _App = () => {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const {
+    ready,
+    computed: { logged }
+  } = useAuth()
+
+  useEffect(() => {
+    if (ready) {
+      if (!logged && pathname !== '/auth/login') {
+        navigate('/auth/login', { replace: true })
+      }
+    }
+  }, [ready, logged, pathname, navigate])
+
+  return <AppRoutes />
 }
 
 function App() {
@@ -39,25 +60,6 @@ function App() {
       </ConfigProvider>
     </BrowserRouter>
   )
-}
-
-const _App = () => {
-  const navigate = useNavigate()
-  const { pathname } = useLocation()
-  const {
-    ready,
-    computed: { logged }
-  } = useAuth()
-
-  useEffect(() => {
-    if (ready) {
-      if (!logged && pathname !== '/auth/login') {
-        navigate('/auth/login', { replace: true })
-      }
-    }
-  }, [ready, logged, pathname, navigate])
-
-  return <AppRoutes />
 }
 
 export default App
