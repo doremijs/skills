@@ -44,7 +44,7 @@ npm view vite dist-tags
 ```bash
 # 先检查本地是否有 fe-conf 命令
 which fe-conf && fe-conf -v
-# 如果有且版本在0.3.2版本以上则直接执行
+# 如果有且版本在0.3.3版本以上则直接执行
 # -m 参数可以跳过交互式，直接创建文件
 fe-conf -m biome,browserslist,editorconfig,git,igit,o2t
 # 否则则执行
