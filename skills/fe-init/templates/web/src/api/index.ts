@@ -1,6 +1,6 @@
+import { createFetchClient } from '@doremijs/o2t/client'
 import { msg } from '@/components/GlobalMessage'
 import { getAccessToken } from '@/store/token'
-import { createFetchClient } from '@doremijs/o2t/client'
 import type { OpenAPIs } from './schema'
 
 export const client = createFetchClient<OpenAPIs>({

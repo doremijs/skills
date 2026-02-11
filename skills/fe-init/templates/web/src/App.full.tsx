@@ -55,7 +55,13 @@ function App() {
     <BrowserRouter>
       <GlobalHistory />
       <GlobalMessage />
-      <ConfigProvider locale={zhCN}>
+      <ConfigProvider
+        locale={zhCN}
+        theme={{
+          token: {
+            colorPrimary: AppTheme.primaryColor
+          }
+        }}>
         {ready ? <_App /> : <Spin size="large" fullscreen />}
       </ConfigProvider>
     </BrowserRouter>

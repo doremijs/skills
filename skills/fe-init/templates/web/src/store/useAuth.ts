@@ -4,7 +4,7 @@ import { globalNavigate } from '@/components/GlobalHistory'
 import { getAccessToken, setAccessToken, clearToken } from './token'
 
 type UserType = any
-type LoginForm = { username: string, password: string }
+export type LoginForm = { username: string, password: string }
 
 export type AuthState = {
   user: UserType | null

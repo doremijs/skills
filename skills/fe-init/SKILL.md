@@ -1,7 +1,6 @@
 ---
 name: fe-init
 description: 初始化前端web或小程序项目，配置常用工具和依赖。当用户想要创建新的前端项目、初始化 React 应用或设置前端开发环境时使用。
-allowed-tools: Read, Edit, Grep, Glob, Bash(bash:*), Bash(cp:*), Bash(npm view:*), Bash(which fe-conf), Bash(fe-conf:*), Bash(pnpm add:*), Bash(npm add:*), Bash(bun add:*), Bash(yarn add:*), Bash(pnpm install), Bash(npm install), Bash(bun install), Bash(yarn install)
 ---
 
 # 前端项目初始化
