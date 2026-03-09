@@ -1,0 +1,10 @@
+/* The css styles for `outline` do not follow `border-radius` on iOS/Safari (#979). */
+.avatar-editor .cropper-view-box,
+.avatar-editor .cropper-face {
+  border-radius: 50%;
+}
+
+.avatar-editor .cropper-view-box {
+  outline: 0;
+  box-shadow: 0 0 0 1px #39f;
+}

@@ -64,11 +64,17 @@ src/
 - [当需要录音与语音 (STT/TTS) 处理时](reference/stt-tts.md)
 - [当需要在线 Office 预览与编辑时](reference/office-preview.md)
 - [当需要集成富文本或 Markdown 编辑器时](reference/editors.md)
+- [当需要展示富文本内容时](reference/content-render.md)
 - [当需要进行文件操作 (上传/下载/S3)时](reference/file-ops.md)
-- [当需要性能优化与虚拟列表时](reference/performance.md)
+- [当需要图片裁剪或头像编辑时](reference/images-crop.md)
 - [当需要图片展示、预览与裁剪时](reference/images.md)
+- [当需要性能优化与虚拟列表时](reference/performance.md)
 - [当需要处理全局错误与通知机制时](reference/error-handling.md)
 - [当需要开发验证码场景时](reference/captcha.md)
+- [当需要用户认证相关功能 (修改密码/退出登录)时](reference/user-auth.md)
+- [当需要深度克隆或 S3 上传工具时](reference/utils.md)
+- 当需要复制时，使用`copy-to-clipboard`
+- 当需要时间相关操作时，使用 `dayjs`
 
 ## 核心准则
 

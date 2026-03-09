@@ -1,16 +1,73 @@
 # 编辑器集成 (RichText & Markdown)
 
-## Markdown 编辑器
-**推荐：Tiptap** (基于 ProseMirror)。
+## 富文本编辑器 (TinyMCE)
 
-- **优势**：无头 (Headless) 模式，完全通过 CSS 控制 UI，非常适合 UnoCSS 项目。
-- **常用扩展**：`StarterKit`, `Placeholder`, `Image`, `Link`, `Highlight`。
-- **安装**：
-  ```bash
-  npm install @tiptap/react @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/extension-image @tiptap/extension-link
-  ```
+### 使用模板组件
+
+项目已提供现成的 TinyMCE 组件，位于 `skills/fe-coding/templates/web/components/TinyMCE/index.tsx`。
+
+使用时直接复制组件到项目：
+
+```bash
+cp -r skills/fe-coding/templates/web/components/TinyMCE /path/to/project/src/components/
+```
+
+### 组件使用
+
+```tsx
+import TinyEditor from '@/components/TinyMCE'
+
+const RichTextEditor = ({ value, onChange }) => {
+  return (
+    <TinyEditor
+      height="500px"
+      value={value}
+      onChange={onChange}
+    />
+  )
+}
+```
+
+### Props
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `value` | `string` | - | 编辑器内容 |
+| `onChange` | `(value: string) => void` | - | 内容变化回调 |
+| `height` | `string` | - | 编辑器高度 |
+
+### 特性
+
+- 自动适配深色/浅色主题
+- 中文界面
+- 工具栏固定
+- 支持图片、表格、全屏、预览等功能
+- 内置常用字体和字号
+
+### 内容展示
+
+使用 ContentRender 组件安全地展示编辑器输出的 HTML：
+
+```tsx
+import ContentRender from '@/components/ContentRender'
+
+const ArticleView = ({ content }) => {
+  return <ContentRender content={content} className="prose" />
+}
+```
+
+## Markdown 编辑器 (Tiptap)
+
+如需 Markdown 编辑器，推荐使用 Tiptap：
+
+### 安装依赖
+
+```bash
+$PKG_MANAGER install @tiptap/react @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/extension-image @tiptap/extension-link
+```
 
 ### 基础用法
+
 ```tsx
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
@@ -34,87 +91,6 @@ const MarkdownEditor = ({ value, onChange }) => {
 }
 ```
 
-## 富文本编辑器
-**推荐：TinyMCE**。
+## 图片上传配置
 
-- **优势**：功能完备，开箱即用，插件生态丰富。
-- **适用场景**：需要复杂富文本编辑功能的场景。
-- **安装**：
-  ```bash
-  $PKG_MANAGER install @tinymce/tinymce-react
-  ```
-
-### 基础用法
-```tsx
-import { Editor } from '@tinymce/tinymce-react'
-
-const RichTextEditor = ({ value, onChange }) => {
-  return (
-    <Editor
-      apiKey="your-api-key"
-      value={value}
-      onEditorChange={onChange}
-      init={{
-        height: 500,
-        menubar: false,
-        plugins: [
-          'advlist', 'autolink', 'lists', 'link', 'image', 'charmap',
-          'preview', 'anchor', 'searchreplace', 'visualblocks', 'code',
-          'fullscreen', 'insertdatetime', 'media', 'table', 'help', 'wordcount'
-        ],
-        toolbar:
-          'undo redo | blocks | bold italic forecolor | alignleft aligncenter ' +
-          'alignright alignjustify | bullist numlist outdent indent | ' +
-          'removeformat | link image | help',
-        content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }'
-      }}
-    />
-  )
-}
-```
-
-## 核心逻辑
-1. **受控组件**：确保 `value` 变化能同步给表单，同时避免光标跳跃。
-2. **图片上传**：实现 `onUpload` 钩子，将图片直传 S3 换取 URL 插回编辑器，不要保存 Base64。
-
-### TinyMCE 图片上传配置
-```tsx
-<Editor
-  init={{
-    // ...其他配置
-    images_upload_handler: async (blobInfo, progress) => {
-      const url = await uploadToS3(blobInfo.blob(), (percent) => {
-        progress(percent)
-      })
-      return url
-    }
-  }}
-/>
-```
-
-### Tiptap 图片上传配置
-```tsx
-import Image from '@tiptap/extension-image'
-
-const editor = useEditor({
-  extensions: [
-    StarterKit,
-    Image.extend({
-      addAttributes() {
-        return {
-          ...this.parent?.(),
-          src: {
-            default: null
-          }
-        }
-      }
-    }).configure({
-      inline: true,
-      allowBase64: false,
-      HTMLAttributes: {
-        class: 'rounded-lg max-w-full h-auto'
-      }
-    })
-  ]
-})
-```
+编辑器中的图片上传建议使用 S3 直传，参考 [文件操作](file-ops.md) 中的 `uploadToS3` 函数。
